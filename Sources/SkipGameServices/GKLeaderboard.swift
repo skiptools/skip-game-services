@@ -70,7 +70,7 @@ extension GKLeaderboard {
 public typealias NSRange = Any
 
 /// GKLeaderboard represents a single instance of a leaderboard for the current game.
-open class GKLeaderboard: NSObject {
+open class GKLeaderboard {
 
     private var logicalIdentifier: String = ""
     private var pgsLeaderboardId: String = ""
@@ -87,7 +87,7 @@ open class GKLeaderboard: NSObject {
 
     /// Registers logical leaderboard ids (matching iOS Game Center) to Play Games opaque ids. Required before ``loadLeaderboards(IDs:)`` and leaderboard score submission APIs. Call from the main actor; later calls replace the mapping.
     @MainActor
-    open class func registerLeaderboardIdentifiers(_ map: [String: String]) throws {
+    public static func registerLeaderboardIdentifiers(_ map: [String: String]) throws {
         try SkipLeaderboardIdentifierRegistration.register(logicalToGoogle: map)
     }
 
@@ -125,11 +125,11 @@ open class GKLeaderboard: NSObject {
     open var isHidden: Bool { fatalError() }
 
     @available(*, unavailable)
-    open class func loadLeaderboards(IDs leaderboardIDs: [String]?, completionHandler: @escaping @Sendable ([GKLeaderboard]?, (any Error)?) -> Void) {
+    public static func loadLeaderboards(IDs leaderboardIDs: [String]?, completionHandler: @escaping @Sendable ([GKLeaderboard]?, (any Error)?) -> Void) {
         fatalError()
     }
 
-    open class func loadLeaderboards(IDs leaderboardIDs: [String]?) async throws -> [GKLeaderboard] {
+    public static func loadLeaderboards(IDs leaderboardIDs: [String]?) async throws -> [GKLeaderboard] {
         let maps = try await requireRegisteredLeaderboardMaps()
         let activity: ComponentActivity = UIApplication.shared.androidActivity!
         let client: LeaderboardsClient = PlayGames.getLeaderboardsClient(activity)
@@ -171,12 +171,12 @@ open class GKLeaderboard: NSObject {
     }
 
     @available(*, unavailable)
-    open class func submitScore(_ score: Int, context: Int, player: GKPlayer, leaderboardIDs: [String], completionHandler: @escaping @Sendable ((any Error)?) -> Void) {
+    public static func submitScore(_ score: Int, context: Int, player: GKPlayer, leaderboardIDs: [String], completionHandler: @escaping @Sendable ((any Error)?) -> Void) {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func submitScore(_ score: Int, context: Int, player: GKPlayer, leaderboardIDs: [String]) async throws {
+    public static func submitScore(_ score: Int, context: Int, player: GKPlayer, leaderboardIDs: [String]) async throws {
         fatalError()
     }
 
@@ -236,7 +236,6 @@ open class GKLeaderboard: NSObject {
         self.pgsLeaderboardId = googleId
         let displayName = pgsLeaderboard.getDisplayName()
         self.storedTitle = (displayName?.isEmpty ?? true) ? nil : displayName
-        super.init()
     }
 }
 
@@ -295,12 +294,12 @@ extension GKLeaderboard {
     }
 
     @available(*, unavailable)
-    open class func loadLeaderboards(completionHandler: (@Sendable ([GKLeaderboard]?, (any Error)?) -> Void)) {
+    public static func loadLeaderboards(completionHandler: (@Sendable ([GKLeaderboard]?, (any Error)?) -> Void)) {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func loadLeaderboards() async throws -> [GKLeaderboard] {
+    public static func loadLeaderboards() async throws -> [GKLeaderboard] {
         fatalError()
     }
 }
@@ -320,7 +319,7 @@ extension GKLeaderboard {
 
 extension GKLeaderboard {
 
-    open class Entry: NSObject {
+    open class Entry {
 
         @available(*, unavailable)
         open var player: GKPlayer { fatalError() }

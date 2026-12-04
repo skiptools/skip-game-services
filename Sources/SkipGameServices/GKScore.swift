@@ -5,7 +5,7 @@
 import Foundation
 
 /// GKScore represents a score in the leaderboards.
-open class GKScore: NSObject {
+open class GKScore {
 
     @available(*, unavailable)
     public init(leaderboardIdentifier identifier: String) {
@@ -54,12 +54,12 @@ open class GKScore: NSObject {
     }
 
     @available(*, unavailable)
-    open class func report(_ scores: [GKScore], withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)) {
+    public static func report(_ scores: [GKScore], withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)) {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func report(_ scores: [GKScore]) async throws {
+    public static func report(_ scores: [GKScore]) async throws {
         fatalError()
     }
 }

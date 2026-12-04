@@ -4,7 +4,7 @@
 #if SKIP
 import Foundation
 
-open class GKBasePlayer: NSObject/*, NSCopying */ {
+open class GKBasePlayer/*, NSCopying */ {
 
     @available(*, unavailable)
     open var playerID: String? { get { fatalError() } }

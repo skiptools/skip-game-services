@@ -40,7 +40,7 @@ open class GKPlayer: GKBasePlayer {
     open var alias: String { get { fatalError() } }
 
     @available(*, unavailable)
-    open class func anonymousGuestPlayer(withIdentifier guestIdentifier: String) -> Self {
+    public static func anonymousGuestPlayer(withIdentifier guestIdentifier: String) -> Self {
         fatalError()
     }
 

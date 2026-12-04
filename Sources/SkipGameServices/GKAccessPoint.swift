@@ -31,10 +31,10 @@ public enum GKGameCenterViewControllerState: Int, @unchecked Sendable {
 }
 
 @MainActor
-open class GKAccessPoint: NSObject {
+open class GKAccessPoint {
     private static let _shared = GKAccessPoint()
 
-    open class var shared: GKAccessPoint { _shared }
+    public static var shared: GKAccessPoint { _shared }
 
     @available(*, unavailable)
     open var isActive: Bool {
@@ -61,8 +61,7 @@ open class GKAccessPoint: NSObject {
     @available(*, unavailable)
     open var frameInScreenCoordinates: CGRect { fatalError() }
 
-    private override init() {
-        super.init()
+    private init() {
     }
 
     private var activity: ComponentActivity? { UIApplication.shared.androidActivity }

@@ -11,7 +11,7 @@ import com.google.android.gms.games.AchievementsClient
 import com.google.android.gms.games.achievement.AchievementBuffer
 
 /// GKAchievementDescription is a full description of the achievement as defined in Play Console (Play Games Services).
-open class GKAchievementDescription: NSObject {
+open class GKAchievementDescription {
     private let _identifier: String
     private let _opaquePlayGamesId: String
     private let _title: String
@@ -36,11 +36,10 @@ open class GKAchievementDescription: NSObject {
         self._opaquePlayGamesId = opaquePlayGamesId
         self._title = title
         self._achievedDescription = achievedDescription
-        super.init()
     }
 
     /// Asynchronously load all achievement descriptions
-    open class func loadAchievementDescriptions() async throws -> [GKAchievementDescription] {
+    public static func loadAchievementDescriptions() async throws -> [GKAchievementDescription] {
         let maps = try await requireRegisteredAchievementMaps()
         let activity: ComponentActivity = UIApplication.shared.androidActivity!
         let client: AchievementsClient = PlayGames.getAchievementsClient(activity)
@@ -64,7 +63,7 @@ open class GKAchievementDescription: NSObject {
     }
 
     @available(*, unavailable)
-    open class func loadAchievementDescriptions(completionHandler: (@Sendable ([GKAchievementDescription]?, (any Error)?) -> Void)) {
+    public static func loadAchievementDescriptions(completionHandler: (@Sendable ([GKAchievementDescription]?, (any Error)?) -> Void)) {
         fatalError()
     }
 
@@ -111,12 +110,12 @@ extension GKAchievementDescription {
     }
 
     @available(*, unavailable)
-    open class func incompleteAchievementImage() -> UIImage {
+    public static func incompleteAchievementImage() -> UIImage {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func placeholderCompletedAchievementImage() -> UIImage {
+    public static func placeholderCompletedAchievementImage() -> UIImage {
         fatalError()
     }
 }

@@ -32,7 +32,9 @@ extension GKLeaderboard {
 
 // MARK: - GKSavedGame
 
+#if !SKIP
 extension GKSavedGame: @retroactive @unchecked Sendable {}
+#endif
 
 /// Skips overlapping conflict resolution for the same save name (e.g. fetch and listener on iOS both resolving), which can otherwise ping-pong new conflicts.
 actor SavedGameConflictResolutionActor {
@@ -80,7 +82,7 @@ extension GKSavedGame {
 
     public static func detectAndResolveConflicts(
         in fetched: [GKSavedGame],
-        with resolver: @escaping GKSavedGame.ConflictResolver = GKSavedGame.mostRecentConflictResolver
+        with resolver: @escaping @Sendable (_ name: String, _ first: GKSavedGame, _ rest: [GKSavedGame]) async throws -> Data = GKSavedGame.mostRecentConflictResolver
     ) async throws -> Bool {
         var groupedByName: [String: [GKSavedGame]] = [:]
         for game in fetched {
@@ -113,7 +115,7 @@ extension GKSavedGame {
 
 extension GKLocalPlayer {
     public func fetchSavedGamesResolvingConflicts(
-        with resolver: @escaping GKSavedGame.ConflictResolver = GKSavedGame.mostRecentConflictResolver
+        with resolver: @escaping @Sendable (_ name: String, _ first: GKSavedGame, _ rest: [GKSavedGame]) async throws -> Data = GKSavedGame.mostRecentConflictResolver
     ) async throws -> [GKSavedGame] {
         var fetched = try await GKLocalPlayer.local.fetchSavedGames()
         while try await GKSavedGame.detectAndResolveConflicts(in: fetched, with: resolver) {

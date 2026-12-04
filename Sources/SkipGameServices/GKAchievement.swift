@@ -64,7 +64,7 @@ internal func requireRegisteredAchievementMaps() async throws -> SkipAchievement
     }
 }
 
-open class GKAchievement: NSObject {
+open class GKAchievement {
     open var identifier: String = ""
 
     /// Required, Percentage of achievement complete.
@@ -90,7 +90,7 @@ open class GKAchievement: NSObject {
 
     /// Registers logical achievement ids (matching iOS Game Center) to Play Games opaque ids. Required before ``loadAchievements()``, ``report(_:)``, and ``GKAchievementDescription/loadAchievementDescriptions()``. Call from the main actor; later calls replace the mapping.
     @MainActor
-    open class func registerAchievementIdentifiers(_ map: [String: String]) throws {
+    public static func registerAchievementIdentifiers(_ map: [String: String]) throws {
         try SkipAchievementIdentifierRegistration.register(logicalToGoogle: map)
     }
 
@@ -100,7 +100,6 @@ open class GKAchievement: NSObject {
         self.percentComplete = 0
         self._lastReportedDate = Date(timeIntervalSince1970: 0)
         self._backingOpaquePlayGamesId = nil
-        super.init()
     }
 
     private init(pgsAchievement: com.google.android.gms.games.achievement.Achievement, maps: SkipAchievementIdentifierRegistration.Maps) throws {
@@ -124,11 +123,10 @@ open class GKAchievement: NSObject {
         self.percentComplete = percent
         self._lastReportedDate = date
         self._backingOpaquePlayGamesId = googleId.isEmpty ? nil : googleId
-        super.init()
     }
 
     /// Asynchronously load all achievements for the local player
-    open class func loadAchievements() async throws -> [GKAchievement] {
+    public static func loadAchievements() async throws -> [GKAchievement] {
         let maps = try await requireRegisteredAchievementMaps()
         let activity: ComponentActivity = UIApplication.shared.androidActivity!
         let client: AchievementsClient = PlayGames.getAchievementsClient(activity)
@@ -143,7 +141,7 @@ open class GKAchievement: NSObject {
     }
 
     /// Report an array of achievements to the server.
-    open class func report(_ achievements: [GKAchievement]) async throws {
+    public static func report(_ achievements: [GKAchievement]) async throws {
         let maps = try await requireRegisteredAchievementMaps()
         let activity: ComponentActivity = UIApplication.shared.androidActivity!
         let client: AchievementsClient = PlayGames.getAchievementsClient(activity)
@@ -191,34 +189,37 @@ open class GKAchievement: NSObject {
     }
 
     @available(*, unavailable)
-    open class func loadAchievements(completionHandler: (@Sendable ([GKAchievement]?, (any Error)?) -> Void)) {
+    public static func loadAchievements(completionHandler: (@Sendable ([GKAchievement]?, (any Error)?) -> Void)) {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func resetAchievements(completionHandler: (@Sendable ((any Error)?) -> Void)) {
+    public static func resetAchievements(completionHandler: (@Sendable ((any Error)?) -> Void)) {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func resetAchievements() async throws {
+    public static func resetAchievements() async throws {
         fatalError()
     }
 
     @available(*, unavailable)
-    open class func report(_ achievements: [GKAchievement], withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)) {
+    public static func report(_ achievements: [GKAchievement], withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)) {
         fatalError()
     }
 
+    @available(*, unavailable)
     public init(identifier: String, player: GKPlayer) {
         fatalError()
     }
 
+    @available(*, unavailable)
     open var showsCompletionBanner: Bool {
         get { fatalError() }
         set { fatalError() }
     }
 
+    @available(*, unavailable)
     open var player: GKPlayer { fatalError() }
 }
 
@@ -238,6 +239,7 @@ extension GKAchievement {
         self.init(identifier: identifier ?? "")
     }
 
+    @available(*, unavailable)
     open var playerID: String? { fatalError() }
 }
 

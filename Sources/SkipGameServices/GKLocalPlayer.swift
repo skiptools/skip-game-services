@@ -9,7 +9,11 @@ private final class GKLocalPlayerSingleton: GKLocalPlayer {}
 open class GKLocalPlayer: GKPlayer {
     private static let _local: GKLocalPlayer = GKLocalPlayerSingleton()
 
-    open class var local: GKLocalPlayer { _local }
+    public override init() {
+        super.init()
+    }
+
+    public static var local: GKLocalPlayer { _local }
 
     private var authenticated: Bool = false
 

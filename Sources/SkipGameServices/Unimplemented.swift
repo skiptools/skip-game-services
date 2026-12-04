@@ -30,7 +30,8 @@ extension GKPlayer {
     @available(*, unavailable)
     open var isFriend: Bool { fatalError() }
 
-    open class func loadPlayers(
+    @available(*, unavailable)
+    public static func loadPlayers(
         forIdentifiers identifiers: [String],
         withCompletionHandler completionHandler: @escaping @Sendable ([GKPlayer]?, (any Error)?) -> Void
     ) {
@@ -50,7 +51,7 @@ extension GKVoiceChat {
     }
 }
 
-open class GKVoiceChat: NSObject {
+open class GKVoiceChat {
     @available(*, unavailable)
     open func start() { fatalError() }
 
@@ -84,7 +85,8 @@ open class GKVoiceChat: NSObject {
     @available(*, unavailable)
     open var players: [GKPlayer] { fatalError() }
 
-    open class func isVoIPAllowed() -> Bool { fatalError() }
+    @available(*, unavailable)
+    public static func isVoIPAllowed() -> Bool { fatalError() }
 
     @available(*, unavailable)
     open var playerStateUpdateHandler: (String, GKVoiceChat.PlayerState) -> Void {
@@ -101,8 +103,9 @@ open class GKVoiceChat: NSObject {
 
 // MARK: - GKNotificationBanner (GKNotificationBanner.swift header)
 
-open class GKNotificationBanner: NSObject {
-    open class func show(
+open class GKNotificationBanner {
+    @available(*, unavailable)
+    public static func show(
         withTitle title: String?,
         message: String?,
         completionHandler: @escaping @Sendable () -> Void
@@ -110,11 +113,13 @@ open class GKNotificationBanner: NSObject {
         fatalError()
     }
 
-    open class func show(withTitle title: String?, message: String?) async {
+    @available(*, unavailable)
+    public static func show(withTitle title: String?, message: String?) async {
         fatalError()
     }
 
-    open class func show(
+    @available(*, unavailable)
+    public static func show(
         withTitle title: String?,
         message: String?,
         duration: TimeInterval,
@@ -123,7 +128,8 @@ open class GKNotificationBanner: NSObject {
         fatalError()
     }
 
-    open class func show(withTitle title: String?, message: String?, duration: TimeInterval) async {
+    @available(*, unavailable)
+    public static func show(withTitle title: String?, message: String?, duration: TimeInterval) async {
         fatalError()
     }
 }
@@ -131,21 +137,27 @@ open class GKNotificationBanner: NSObject {
 // MARK: - GKCloudPlayer (GKCloudPlayer.swift header)
 
 open class GKCloudPlayer: GKBasePlayer {
-    open class func getCurrentSignedInPlayer(
+    public override init() {
+        super.init()
+    }
+
+    @available(*, unavailable)
+    public static func getCurrentSignedInPlayer(
         forContainer containerName: String?,
         completionHandler handler: @escaping @Sendable (GKCloudPlayer?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func currentSignedInPlayer(forContainer containerName: String?) async throws -> GKCloudPlayer {
+    @available(*, unavailable)
+    public static func currentSignedInPlayer(forContainer containerName: String?) async throws -> GKCloudPlayer {
         fatalError()
     }
 }
 
 // MARK: - GKLeaderboardScore (GKLeaderboardScore header)
 
-open class GKLeaderboardScore: NSObject, Hashable {
+open class GKLeaderboardScore: Hashable {
     @available(*, unavailable)
     open var player: GKPlayer {
         get { fatalError() }
@@ -187,7 +199,7 @@ public enum GKPlayerConnectionState: Int, @unchecked Sendable {
     case disconnected = 2
 }
 
-public protocol GKMatchDelegate: NSObjectProtocol {}
+public protocol GKMatchDelegate {}
 
 extension GKMatch {
     public enum SendDataMode: Int, @unchecked Sendable {
@@ -196,7 +208,7 @@ extension GKMatch {
     }
 }
 
-open class GKMatch: NSObject {
+open class GKMatch {
     @available(*, unavailable)
     open var players: [GKPlayer] { fatalError() }
 
@@ -281,7 +293,7 @@ public enum GKInviteRecipientResponse: Int, @unchecked Sendable {
 
 public typealias GKInviteeResponse = GKInviteRecipientResponse
 
-open class GKMatchRequest: NSObject {
+open class GKMatchRequest {
     @available(*, unavailable)
     open var minPlayers: Int {
         get { fatalError() }
@@ -342,7 +354,8 @@ open class GKMatchRequest: NSObject {
         set { fatalError() }
     }
 
-    open class func maxPlayersAllowedForMatch(of matchType: GKMatchType) -> Int {
+    @available(*, unavailable)
+    public static func maxPlayersAllowedForMatch(of matchType: GKMatchType) -> Int {
         fatalError()
     }
 
@@ -394,7 +407,7 @@ extension GKInvite {
     open var inviter: String { fatalError() }
 }
 
-open class GKMatchedPlayers: NSObject {
+open class GKMatchedPlayers {
     @available(*, unavailable)
     open var properties: [String: Any]? { fatalError() }
 
@@ -405,8 +418,9 @@ open class GKMatchedPlayers: NSObject {
     open var playerProperties: [GKPlayer: [String: Any]]? { fatalError() }
 }
 
-open class GKMatchmaker: NSObject {
-    open class func shared() -> GKMatchmaker { fatalError() }
+open class GKMatchmaker {
+    @available(*, unavailable)
+    public static func shared() -> GKMatchmaker { fatalError() }
 
     @available(*, unavailable)
     open func match(
@@ -554,7 +568,7 @@ open class GKMatchmaker: NSObject {
 #endif
 }
 
-open class GKLeaderboardSet: NSObject {
+open class GKLeaderboardSet {
     @available(*, unavailable)
     open var title: String { fatalError() }
 
@@ -567,13 +581,15 @@ open class GKLeaderboardSet: NSObject {
         set { fatalError() }
     }
 
-    open class func loadLeaderboardSets(
+    @available(*, unavailable)
+    public static func loadLeaderboardSets(
         completionHandler: @escaping @Sendable ([GKLeaderboardSet]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func loadLeaderboardSets() async throws -> [GKLeaderboardSet] {
+    @available(*, unavailable)
+    public static func loadLeaderboardSets() async throws -> [GKLeaderboardSet] {
         fatalError()
     }
 
@@ -656,7 +672,7 @@ extension GKTurnBasedParticipant {
     }
 }
 
-open class GKTurnBasedParticipant: NSObject {
+open class GKTurnBasedParticipant {
     @available(*, unavailable)
     open var player: GKPlayer? { fatalError() }
 
@@ -687,7 +703,7 @@ public enum GKTurnBasedExchangeStatus: Int, @unchecked Sendable {
     case canceled = 4
 }
 
-open class GKTurnBasedExchangeReply: NSObject {
+open class GKTurnBasedExchangeReply {
     @available(*, unavailable)
     open var recipient: GKTurnBasedParticipant { fatalError() }
 
@@ -701,7 +717,7 @@ open class GKTurnBasedExchangeReply: NSObject {
     open var replyDate: Date { fatalError() }
 }
 
-open class GKTurnBasedExchange: NSObject {
+open class GKTurnBasedExchange {
     @available(*, unavailable)
     open var exchangeID: String { fatalError() }
 
@@ -812,35 +828,41 @@ extension GKTurnBasedMatch {
     @available(*, unavailable)
     open var exchangeMaxInitiatedExchangesPerPlayer: Int { fatalError() }
 
-    open class func find(
+    @available(*, unavailable)
+    public static func find(
         for request: GKMatchRequest,
         withCompletionHandler completionHandler: @escaping @Sendable (GKTurnBasedMatch?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func find(for request: GKMatchRequest) async throws -> GKTurnBasedMatch {
+    @available(*, unavailable)
+    public static func find(for request: GKMatchRequest) async throws -> GKTurnBasedMatch {
         fatalError()
     }
 
-    open class func loadMatches(
+    @available(*, unavailable)
+    public static func loadMatches(
         completionHandler: @escaping @Sendable ([GKTurnBasedMatch]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func loadMatches() async throws -> [GKTurnBasedMatch] {
+    @available(*, unavailable)
+    public static func loadMatches() async throws -> [GKTurnBasedMatch] {
         fatalError()
     }
 
-    open class func load(
+    @available(*, unavailable)
+    public static func load(
         withID matchID: String,
         withCompletionHandler completionHandler: @escaping @Sendable (GKTurnBasedMatch?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func load(withID matchID: String) async throws -> GKTurnBasedMatch {
+    @available(*, unavailable)
+    public static func load(withID matchID: String) async throws -> GKTurnBasedMatch {
         fatalError()
     }
 
@@ -1088,13 +1110,15 @@ public enum GKChallengeState: Int, @unchecked Sendable {
 }
 
 extension GKChallenge {
-    open class func loadReceivedChallenges(
+    @available(*, unavailable)
+    public static func loadReceivedChallenges(
         completionHandler: @escaping @Sendable ([GKChallenge]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func loadReceivedChallenges() async throws -> [GKChallenge] {
+    @available(*, unavailable)
+    public static func loadReceivedChallenges() async throws -> [GKChallenge] {
         fatalError()
     }
 
@@ -1127,6 +1151,10 @@ extension GKChallenge {
 }
 
 open class GKScoreChallenge: GKChallenge {
+    public override init() {
+        super.init()
+    }
+
     @available(*, unavailable)
     open var score: GKScore? { fatalError() }
 
@@ -1135,13 +1163,18 @@ open class GKScoreChallenge: GKChallenge {
 }
 
 open class GKAchievementChallenge: GKChallenge {
+    public override init() {
+        super.init()
+    }
+
     @available(*, unavailable)
     open var achievement: GKAchievement? { fatalError() }
 }
 
 extension GKScore {
     #if false // deprecated GKScore variants clash with GKLeaderboardScore variants
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ scores: [GKScore],
         withEligibleChallenges challenges: [GKChallenge],
         withCompletionHandler completionHandler: @escaping @Sendable ((any Error)?) -> Void
@@ -1149,7 +1182,8 @@ extension GKScore {
         fatalError()
     }
 
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ scores: [GKScore],
         withEligibleChallenges challenges: [GKChallenge]
     ) async throws {
@@ -1157,7 +1191,8 @@ extension GKScore {
     }
 
     #endif
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ scores: [GKLeaderboardScore],
         withEligibleChallenges challenges: [GKChallenge],
         withCompletionHandler completionHandler: @escaping @Sendable ((any Error)?) -> Void
@@ -1165,7 +1200,8 @@ extension GKScore {
         fatalError()
     }
 
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ scores: [GKLeaderboardScore],
         withEligibleChallenges challenges: [GKChallenge]
     ) async throws {
@@ -1216,7 +1252,8 @@ extension GKAchievement {
         fatalError()
     }
 
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ achievements: [GKAchievement],
         withEligibleChallenges challenges: [GKChallenge],
         withCompletionHandler completionHandler: @escaping @Sendable ((any Error)?) -> Void
@@ -1224,7 +1261,8 @@ extension GKAchievement {
         fatalError()
     }
 
-    open class func report(
+    @available(*, unavailable)
+    public static func report(
         _ achievements: [GKAchievement],
         withEligibleChallenges challenges: [GKChallenge]
     ) async throws {
@@ -1271,7 +1309,7 @@ extension GKAchievement {
 
 // MARK: - GKChallengeDefinition (GKChallengeDefinition.swift header)
 
-open class GKChallengeDefinition: NSObject {
+open class GKChallengeDefinition {
     @available(*, unavailable)
     open var identifier: String { fatalError() }
 
@@ -1310,13 +1348,15 @@ open class GKChallengeDefinition: NSObject {
 }
 
 extension GKChallengeDefinition {
-    open class func loadChallengeDefinitions(
+    @available(*, unavailable)
+    public static func loadChallengeDefinitions(
         completionHandler: @escaping @Sendable ([GKChallengeDefinition]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class var all: [GKChallengeDefinition] {
+    @available(*, unavailable)
+    public static var all: [GKChallengeDefinition] {
         get async throws {
             fatalError()
         }
@@ -1353,7 +1393,7 @@ extension GKGameActivity {
     }
 }
 
-open class GKGameActivityDefinition: NSObject {
+open class GKGameActivityDefinition {
     @available(*, unavailable)
     open var identifier: String { fatalError() }
 
@@ -1431,26 +1471,30 @@ extension GKGameActivityDefinition {
         fatalError()
     }
 
-    open class func loadGameActivityDefinitions(
+    @available(*, unavailable)
+    public static func loadGameActivityDefinitions(
         completionHandler: @escaping @Sendable ([GKGameActivityDefinition]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class var all: [GKGameActivityDefinition] {
+    @available(*, unavailable)
+    public static var all: [GKGameActivityDefinition] {
         get async throws {
             fatalError()
         }
     }
 
-    open class func loadGameActivityDefinitions(
+    @available(*, unavailable)
+    public static func loadGameActivityDefinitions(
         IDs activityDefinitionIDs: [String]?,
         completionHandler: @escaping @Sendable ([GKGameActivityDefinition]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func loadGameActivityDefinitions(IDs activityDefinitionIDs: [String]?) async throws
+    @available(*, unavailable)
+    public static func loadGameActivityDefinitions(IDs activityDefinitionIDs: [String]?) async throws
         -> [GKGameActivityDefinition]
     {
         fatalError()
@@ -1500,19 +1544,23 @@ extension GKGameActivity {
     @available(*, unavailable)
     open var leaderboardScores: Set<GKLeaderboardScore> { fatalError() }
 
-    open class var validPartyCodeAlphabet: [String] { fatalError() }
+    @available(*, unavailable)
+    public static var validPartyCodeAlphabet: [String] { fatalError() }
 
-    open class func start(definition activityDefinition: GKGameActivityDefinition, partyCode: String) throws
+    @available(*, unavailable)
+    public static func start(definition activityDefinition: GKGameActivityDefinition, partyCode: String) throws
         -> GKGameActivity
     {
         fatalError()
     }
 
-    open class func start(definition activityDefinition: GKGameActivityDefinition) throws -> GKGameActivity {
+    @available(*, unavailable)
+    public static func start(definition activityDefinition: GKGameActivityDefinition) throws -> GKGameActivity {
         fatalError()
     }
 
-    open class func isValidPartyCode(_ partyCode: String) -> Bool {
+    @available(*, unavailable)
+    public static func isValidPartyCode(_ partyCode: String) -> Bool {
         fatalError()
     }
 
@@ -1588,11 +1636,13 @@ extension GKGameActivity {
         fatalError()
     }
 
-    open class func checkPendingGameActivityExistence(completionHandler: @escaping @Sendable (Bool) -> Void) {
+    @available(*, unavailable)
+    public static func checkPendingGameActivityExistence(completionHandler: @escaping @Sendable (Bool) -> Void) {
         fatalError()
     }
 
-    open class var hasPendingGameActivities: Bool {
+    @available(*, unavailable)
+    public static var hasPendingGameActivities: Bool {
         get async {
             fatalError()
         }
@@ -1611,9 +1661,9 @@ public enum GKTransportType: Int, @unchecked Sendable {
     case reliable = 1
 }
 
-public protocol GKGameSessionEventListener: NSObjectProtocol {}
+public protocol GKGameSessionEventListener {}
 
-open class GKGameSession: NSObject {
+open class GKGameSession {
     @available(*, unavailable)
     open var identifier: String { fatalError() }
 
@@ -1638,7 +1688,8 @@ open class GKGameSession: NSObject {
     @available(*, unavailable)
     open var badgedPlayers: [GKCloudPlayer] { fatalError() }
 
-    open class func createSession(
+    @available(*, unavailable)
+    public static func createSession(
         inContainer containerName: String?,
         withTitle title: String,
         maxConnectedPlayers maxPlayers: Int,
@@ -1647,7 +1698,8 @@ open class GKGameSession: NSObject {
         fatalError()
     }
 
-    open class func createSession(
+    @available(*, unavailable)
+    public static func createSession(
         inContainer containerName: String?,
         withTitle title: String,
         maxConnectedPlayers maxPlayers: Int
@@ -1655,36 +1707,42 @@ open class GKGameSession: NSObject {
         fatalError()
     }
 
-    open class func loadSessions(
+    @available(*, unavailable)
+    public static func loadSessions(
         inContainer containerName: String?,
         completionHandler: @escaping @Sendable ([GKGameSession]?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func loadSessions(inContainer containerName: String?) async throws -> [GKGameSession] {
+    @available(*, unavailable)
+    public static func loadSessions(inContainer containerName: String?) async throws -> [GKGameSession] {
         fatalError()
     }
 
-    open class func load(
+    @available(*, unavailable)
+    public static func load(
         withIdentifier identifier: String,
         completionHandler: @escaping @Sendable (GKGameSession?, (any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func load(withIdentifier identifier: String) async throws -> GKGameSession {
+    @available(*, unavailable)
+    public static func load(withIdentifier identifier: String) async throws -> GKGameSession {
         fatalError()
     }
 
-    open class func remove(
+    @available(*, unavailable)
+    public static func remove(
         withIdentifier identifier: String,
         completionHandler: @escaping @Sendable ((any Error)?) -> Void
     ) {
         fatalError()
     }
 
-    open class func remove(withIdentifier identifier: String) async throws {
+    @available(*, unavailable)
+    public static func remove(withIdentifier identifier: String) async throws {
         fatalError()
     }
 
@@ -1783,11 +1841,13 @@ open class GKGameSession: NSObject {
 }
 
 extension GKGameSession {
-    open class func add(listener: any GKGameSessionEventListener) {
+    @available(*, unavailable)
+    public static func add(listener: any GKGameSessionEventListener) {
         fatalError()
     }
 
-    open class func remove(listener: any GKGameSessionEventListener) {
+    @available(*, unavailable)
+    public static func remove(listener: any GKGameSessionEventListener) {
         fatalError()
     }
 }
@@ -1861,14 +1921,14 @@ open class GKGameCenterViewController: UINavigationController {
     }
 }
 
-public protocol GKGameCenterControllerDelegate: NSObjectProtocol {
+public protocol GKGameCenterControllerDelegate {
     func gameCenterViewControllerDidFinish(_ gameCenterViewController: GKGameCenterViewController)
 }
 
 // MARK: - Turn-based UI (GKTurnBasedMatchmakerViewController.swift header)
 
 @available(*, unavailable)
-public protocol GKTurnBasedMatchmakerViewControllerDelegate: NSObjectProtocol {
+public protocol GKTurnBasedMatchmakerViewControllerDelegate {
     func turnBasedMatchmakerViewControllerWasCancelled(_ viewController: GKTurnBasedMatchmakerViewController)
     func turnBasedMatchmakerViewController(
         _ viewController: GKTurnBasedMatchmakerViewController,
@@ -1923,7 +1983,7 @@ open class GKFriendRequestComposeViewController: UINavigationController {
     }
 
     @available(*, unavailable)
-    open class func maxNumberOfRecipients() -> Int { fatalError() }
+    public static func maxNumberOfRecipients() -> Int { fatalError() }
 
     @available(*, unavailable)
     open func setMessage(_ message: String?) { fatalError() }
@@ -1953,7 +2013,7 @@ public enum GKMatchmakingMode: Int, @unchecked Sendable {
     case inviteOnly = 3
 }
 
-public protocol GKMatchmakerViewControllerDelegate: NSObjectProtocol {
+public protocol GKMatchmakerViewControllerDelegate {
     func matchmakerViewControllerWasCancelled(_ viewController: GKMatchmakerViewController)
     func matchmakerViewController(_ viewController: GKMatchmakerViewController, didFailWithError error: any Error)
 }
@@ -2016,7 +2076,7 @@ open class GKMatchmakerViewController: UINavigationController {
 // MARK: - GKLeaderboardViewController, GKLeaderboardSet (GKLeaderboardViewController, GKLeaderboardSet headers)
 
 @available(*, unavailable)
-public protocol GKLeaderboardViewControllerDelegate: NSObjectProtocol {
+public protocol GKLeaderboardViewControllerDelegate {
     func leaderboardViewControllerDidFinish(_ leaderboardViewController: GKLeaderboardViewController)
 }
 

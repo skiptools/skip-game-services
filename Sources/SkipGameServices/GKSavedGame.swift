@@ -39,7 +39,7 @@ actor SnapshotWritingActor {
 }
 
 /// Class representing a saved game for the local player, or a version of a saved game when in conflict
-open class GKSavedGame: NSObject, CustomStringConvertible/*, NSCopying */ {
+public final class GKSavedGame: CustomStringConvertible, @unchecked Sendable/*, NSCopying */ {
     internal let snapshot: Snapshot
     /// Set only for instances built from a Play Games ``SnapshotConflict`` (see ``GKLocalPlayer/resolveConflictingSavedGames(_:with:)``).
     internal let snapshotConflict: SnapshotsClient.SnapshotConflict?
@@ -47,26 +47,25 @@ open class GKSavedGame: NSObject, CustomStringConvertible/*, NSCopying */ {
     internal init(snapshot: Snapshot, snapshotConflict: SnapshotsClient.SnapshotConflict? = nil) {
         self.snapshot = snapshot
         self.snapshotConflict = snapshotConflict
-        super.init()
     }
 
     internal var snapshotMetadata: SnapshotMetadata { snapshot.getMetadata() }
 
-    open var name: String? { snapshotMetadata.getUniqueName() }
+    public var name: String? { snapshotMetadata.getUniqueName() }
 
-    open var deviceName: String? { snapshotMetadata.getDeviceName() }
+    public var deviceName: String? { snapshotMetadata.getDeviceName() }
 
-    open var modificationDate: Date? {
+    public var modificationDate: Date? {
         let ms = snapshotMetadata.getLastModifiedTimestamp()
         return Date(timeIntervalSince1970: TimeInterval(ms) / 1000.0)
     }
 
     @available(*, unavailable)
-    open func loadData(completionHandler handler: (@Sendable (Data?, (any Error)?) -> Void)) {
+    public func loadData(completionHandler handler: (@Sendable (Data?, (any Error)?) -> Void)) {
         fatalError()
     }
 
-    open func loadData() async throws -> Data {
+    public func loadData() async throws -> Data {
         let contents: SnapshotContents = snapshot.getSnapshotContents()
         let bytes = try contents.readFully()
         return Data(platformValue: bytes)
@@ -99,12 +98,10 @@ open class GKSavedGame: NSObject, CustomStringConvertible/*, NSCopying */ {
         return snapshot
     }
 
-    var description: String {
+    public var description: String {
         return "GKSavedGame(name: \(name ?? "nil"), deviceName: \(deviceName ?? "nil"), modificationDate: \(modificationDate?.description ?? "nil"), snapshotMetadata id: \(snapshotMetadata.getSnapshotId()))"
     }
 }
-
-extension GKSavedGame: @unchecked Sendable {}
 
 extension SnapshotsClient.SnapshotConflict {
     /// Builds ``GKSavedGame`` list for Play Games conflict branches.
