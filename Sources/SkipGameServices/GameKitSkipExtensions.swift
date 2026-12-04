@@ -1,5 +1,4 @@
-// Licensed under the Mozilla Public License 2.0
-// SPDX-License-Identifier: MPL-2.0
+// Copyright 2026 Skip
 
 #if !SKIP_BRIDGE
 import Foundation

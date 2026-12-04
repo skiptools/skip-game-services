@@ -8,8 +8,30 @@ Currently, SkipGameServices can:
 * Submit leaderboard scores
 * Save, restore, and delete saved games
 
+## Setup
+
+To include this framework in your project, add the following dependency to your `Package.swift` file:
+
+```swift
+let package = Package(
+    name: "my-package",
+    products: [
+        .library(name: "MyProduct", targets: ["MyTarget"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/skiptools/skip-game-services.git", "0.0.0"..<"2.0.0"),
+    ],
+    targets: [
+        .target(name: "MyTarget", dependencies: [
+            .product(name: "SkipGameServices", package: "skip-game-services")
+        ])
+    ]
+)
+```
+
 ## Table of Contents
 
+* [Setup](#setup)
 * [Setting up for Game Center / Play Games Services](#setting-up-for-game-center--play-games-services)
 * [Authentication](#authentication)
     * `SkipGameServices.shared.refreshAuthentication()`
@@ -18,7 +40,7 @@ Currently, SkipGameServices can:
         * `gameServices.isAuthenticated`
 * [Achievements](#achievements)
     * `GKAchievement.registerAchievementIdentifiers(:)` for Android/iOS compatibility
-    * [`GKAchievment.report(:)`](https://developer.apple.com/documentation/gamekit/gkachievement/report(_:withcompletionhandler:))
+    * [`GKAchievement.report(:)`](https://developer.apple.com/documentation/gamekit/gkachievement/report(_:withcompletionhandler:))
     * [`GKAchievement.loadAchievements()`](https://developer.apple.com/documentation/gamekit/gkachievement/loadachievements(completionhandler:))
     * [`GKAchievement.loadAchievementDescriptions()`](https://developer.apple.com/documentation/gamekit/gkachievementdescription/loadachievementdescriptions(completionhandler:))
 * [Leaderboards](#leaderboards)
@@ -120,9 +142,9 @@ When you first refresh authentication, GameKit/PGS may show a full-screen sign-i
 
 ### Registering Android Achievement IDs
 
-Above and beyond just defining your achievements in the Google Play Console, there's a crucial difference between achievements on Google Play Games Services and achievemnets on App Store Connect.
+Above and beyond just defining your achievements in the Google Play Console, there's a crucial difference between achievements on Google Play Games Services and achievements on App Store Connect.
 
-App Store Connect lets you specify a logical "Achievement ID", e.g. `dragonslayer`, which becames the [`identifier`](https://developer.apple.com/documentation/gamekit/gkachievement/identifier) property of the `GKAchievement` object. In addition, you can specify a non-translated "Reference Name" (used only internally) and set the display name in any number of localizations.
+App Store Connect lets you specify a logical "Achievement ID", e.g. `dragonslayer`, which becomes the [`identifier`](https://developer.apple.com/documentation/gamekit/gkachievement/identifier) property of the `GKAchievement` object. In addition, you can specify a non-translated "Reference Name" (used only internally) and set the display name in any number of localizations.
 
 Play Games Services randomly generates an ID number for every achievement, like this: `CgkI7_2_yPQFEAIQAQ`. If you want to use a logical identifier for your achievement, Google recommends adding a `strings.xml` file mapping arbitrary names to Google's randomized achievement IDs.
 
@@ -151,7 +173,7 @@ try await GKAchievement.report([achievement])
 
 ### Loading and Displaying Achievements
 
-Use [`GKAchievemnt.loadAchievements()`](https://developer.apple.com/documentation/gamekit/gkachievement/loadachievements(completionhandler:)) to load achievements, like this:
+Use [`GKAchievement.loadAchievements()`](https://developer.apple.com/documentation/gamekit/gkachievement/loadachievements(completionhandler:)) to load achievements, like this:
 
 ```swift
 import SwiftUI
@@ -172,7 +194,7 @@ struct ContentView: View {
                     Text("No achievements loaded")
                 } else {
                     ForEach(achievements, id: \.identifier) { achievement in
-                        Text(achievementDescriptions[achievement.identifier]!.title)
+                        Text(achievementDescriptions[achievement.identifier]?.title ?? achievement.identifier)
                     }
                 }
             }
@@ -180,17 +202,25 @@ struct ContentView: View {
         .task {
             try? await gameServices.refreshAuthentication()
         }
-        .onChange(of: gameServices.isAuthenticated, initial: true) {
+        .task(id: gameServices.isAuthenticated) {
+            guard gameServices.isAuthenticated else {
+                isLoading = false
+                achievements = []
+                achievementDescriptions = [:]
+                return
+            }
             isLoading = true
             defer { isLoading = false }
-            try GKAchievement.registerAchievementIdentifiers([
-                "dragonslayer": "CgkI7_2_yPQFEAIQAQ",
-            ])
-            async let achievementsPromise = try await GKAchievement.loadAchievements()
-            async let descriptionsPromise = try await GKAchievementDescription.loadAchievementDescriptions()
-            achievements = try? await achievementsPromise ?? []
-            for description in try? await descriptionsPromise ?? [] {
-                achievementDescription[description.identifier] = description
+            do {
+                try GKAchievement.registerAchievementIdentifiers([
+                    "dragonslayer": "CgkI7_2_yPQFEAIQAQ",
+                ])
+                achievements = try await GKAchievement.loadAchievements()
+                for description in try await GKAchievementDescription.loadAchievementDescriptions() {
+                    achievementDescriptions[description.identifier] = description
+                }
+            } catch {
+                achievements = []
             }
         }
     }
@@ -287,17 +317,22 @@ struct ContentView: View {
                 Text("No saved games loaded")
             } else {
                 List(savedGames, id: \.name) { savedGame in
-                    Text(savedGame.name!)
+                    Text(savedGame.name ?? "")
                 }
             }
         }
         .task {
             try? await gameServices.refreshAuthentication()
         }
-        .onChange(of: gameServices.isAuthenticated, initial: true) {
+        .task(id: gameServices.isAuthenticated) {
+            guard gameServices.isAuthenticated else {
+                isLoading = false
+                savedGames = []
+                return
+            }
             isLoading = true
             defer { isLoading = false }
-            savedGames = try? await GKLocalPlayer.local.fetchSavedGames() ?? []
+            savedGames = (try? await GKLocalPlayer.local.fetchSavedGames()) ?? []
             // don't forget to resolve conflicts! see below
         }
     }
@@ -369,8 +404,3 @@ Kotlin JUnit tests in the Robolectric Android simulation environment.
 
 Parity testing can be performed with `skip test`,
 which will output a table of the test results for both platforms.
-
-## License
-
-This software is licensed under the
-[Mozilla Public License 2.0](https://www.mozilla.org/MPL/).
