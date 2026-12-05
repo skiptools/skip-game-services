@@ -12,7 +12,21 @@ let logger: Logger = Logger(subsystem: "SkipGameServices", category: "Tests")
     @Test @MainActor func skipGameServices() throws {
         logger.log("running testSkipGameServices")
         #expect(1 + 2 == 3, "basic test")
-        #expect(SkipGameServices.shared === SkipGameServices.shared)
+        #expect(sharedGameServices() === sharedGameServices())
+    }
+
+    /// Android instrumented tests don't run on the main looper, even when marked `@MainActor`, but SkipUI's `UIApplication.shared` (which `SkipGameServices` uses) must first be created on the main thread.
+    @MainActor func sharedGameServices() -> SkipGameServices {
+        #if SKIP
+        if android.os.Looper.myLooper() != android.os.Looper.getMainLooper() {
+            var gameServices: SkipGameServices? = nil
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                gameServices = SkipGameServices.shared
+            }
+            return gameServices!
+        }
+        #endif
+        return SkipGameServices.shared
     }
 
     @Test func decodeType() throws {
