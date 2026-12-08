@@ -97,12 +97,6 @@ public final class SkipGameServices {
     }
 }
 
-#if SKIP
-// The Skip bridge drops the class-level `@MainActor` (which makes the class `Sendable` on Apple platforms), so declare it explicitly for Skip Fuse callers.
-// Remove this once https://github.com/skiptools/skip/issues/657 is fixed.
-extension SkipGameServices: @unchecked Sendable {}
-#endif
-
 #if !SKIP
 extension SkipGameServices {
     private func ensureAuthenticateHandlerInstalled() {

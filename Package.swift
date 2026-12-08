@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "SkipGameServices", type: .dynamic, targets: ["SkipGameServices"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/skiptools/skip.git", from: "1.8.5"),
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.9.26"),
         .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.0.0")
     ],
     targets: [
